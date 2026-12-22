@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeaveKit — Warp, Weft & Yarn, Worked Out</title><meta name="description" content="Plan handwoven scarves, runners and throws: warp ends, yarn yardage, stripe designer, costing and progress diary. Free, no signup.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#faf3e7;color:#2b1a12}
+:root{--ink:#2b1a12;--terra:#b5502a;--amber:#d9903a;--bronze:#8a5a2b;--cream:#fffaf0;--line:#e5d3b8}
+#intro{position:fixed;inset:0;z-index:50;background:#211208;color:#faf3e7;display:grid;place-items:center;text-align:center;cursor:pointer;transition:opacity .6s}
+#intro.hide{opacity:0;pointer-events:none}.threads{display:flex;gap:6px;justify-content:center;margin:18px}.threads i{width:7px;height:90px;border-radius:9px;background:linear-gradient(#d9903a,#b5502a);animation:rise 1s both}.threads i:nth-child(2n){background:linear-gradient(#f3e6cf,#d9903a);animation-delay:.12s}.threads i:nth-child(3n){animation-delay:.24s}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes ken{from{transform:scale(1)}to{transform:scale(1.09)}}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#intro h1{font-family:Fraunces,serif;font-size:clamp(44px,9vw,84px);margin:0}.bar{width:210px;height:5px;background:#4a2d18;border-radius:9px;margin:20px auto;overflow:hidden}.bar i{display:block;height:100%;background:#d9903a;animation:load 3.6s linear both}@keyframes load{from{width:0}to{width:100%}}
+header{position:sticky;top:0;z-index:20;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 5vw}
+.logo{font-family:Fraunces,serif;font-size:28px;font-weight:800}.logo span{color:var(--terra)}nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:16px;font-size:14px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:74px 5vw 54px}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ken 18s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,18,8,.86),rgba(33,18,8,.25))}
+.hero div{position:relative;z-index:2;max-width:720px;animation:fadeUp .8s both}.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:#f0c98a;font-weight:800;font-size:12px}
+h1,h2{font-family:Fraunces,serif;line-height:1.02} .hero h1{font-size:clamp(42px,7vw,76px);margin:12px 0}.hero p{font-size:18px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1100px;margin:-34px auto 0;padding:0 18px;position:relative;z-index:3}
+.stat{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 35px rgba(80,45,15,.13)}.stat b{font-family:Fraunces,serif;font-size:30px;display:block}.stat span{color:#7a5c42;font-size:13px}
+main{max-width:1100px;margin:auto;padding:28px 18px 70px}.panel{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:26px;margin:22px 0;box-shadow:0 10px 30px rgba(80,45,15,.07);position:relative}
+.panel:before{content:"";position:absolute;left:12px;top:18px;bottom:18px;width:5px;border-radius:9px;background:repeating-linear-gradient(#b5502a 0 12px,#d9903a 12px 24px,#f3e6cf 24px 36px)}
+.panel>*{margin-left:16px}h2{font-size:34px;margin:4px 0 8px}.help{color:#75563d;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.field{margin:14px 0}label{font-weight:700;font-size:14px;display:flex;justify-content:space-between}label output{color:var(--terra)}
+input[type=range]{width:100%;accent-color:var(--terra)}input[type=number],input[type=text],select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 15px;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px)}button.on,button.primary{background:var(--terra);color:#fff;border-color:var(--terra)}
+.result{background:#2b1a12;color:#faf3e7;border-radius:18px;padding:20px}.result table{width:100%;border-collapse:collapse}.result td{padding:9px 0;border-bottom:1px solid #4a2d18}.result td:last-child{text-align:right;font-weight:800;color:#f0c98a}
+#stripePreview{display:flex;height:170px;border-radius:16px;overflow:hidden;border:6px solid #5a3a26;margin:16px 0}.stripeSeg{height:100%;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 2px,transparent 2px 7px)}
+.swatches{display:flex;gap:9px}.sw{width:42px;height:42px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.sw.on{box-shadow:0 0 0 3px var(--terra)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.small{font-size:13px;color:#75563d}
+.progress{height:14px;background:#eadfc9;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));transition:width .5s}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guide{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.guide h3{font-family:Fraunces,serif;margin:4px 0}.guide p{color:#75563d;line-height:1.55;font-size:14px}
+.photo{width:100%;height:320px;object-fit:cover;border-radius:20px}.check{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.check input{width:22px;height:22px;accent-color:var(--terra)}
+#coach{position:fixed;inset:auto 18px 18px auto;z-index:30;background:#2b1a12;color:#fff;border-radius:20px;padding:20px;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:none}#coach.show{display:block}
+footer{text-align:center;color:#75563d;padding:30px}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b1a12;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:40}
+@media(max-width:760px){.stats,.grid,.guides{grid-template-columns:1fr 1fr}nav{display:none}.hero{padding-top:48px}}@media(max-width:520px){.stats,.grid,.guides{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div><div class="threads"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>WeaveKit</h1><p>Warp. Weft. No wasted yarn.</p><div class="bar"><i></i></div><small>Tap to skip</small></div></div>
+<header><div class="logo">Weave<span>Kit</span></div><nav><a href="#plan">Plan</a><a href="#stripes">Stripes</a><a href="#sett">Sett</a><a href="#diary">Diary</a><a href="#guides">Guides</a></nav></header>
+<section class="hero"><img src="weavekit-hero.webp" alt="Hands weaving striped cloth on a wooden loom in warm light" onerror="this.style.display='none'"><div><div class="eyebrow">Handloom planning, in plain words</div><h1>Know your yarn before the first thread.</h1><p>Tell WeaveKit what you want to weave. It works out warp ends, warp and weft yardage, skeins to buy, stripe repeats and a fair price — so you never run short mid-scarf.</p><button class="primary" onclick="document.getElementById('plan').scrollIntoView({behavior:'smooth'})">Plan my project</button></div></section>
+<section class="stats"><div class="stat"><b id="sEnds">110</b><span>warp ends to thread</span></div><div class="stat"><b id="sWarp">293 yd</b><span>warp yarn needed</span></div><div class="stat"><b id="sWeft">212 yd</b><span>weft yarn needed</span></div><div class="stat"><b id="sSkeins">4</b><span>skeins to buy</span></div></section>
+<main>
+<section class="panel" id="plan"><div class="eyebrow" style="color:var(--terra)">1 · Project planner</div><h2>What are you weaving?</h2><p class="help">Start with a preset, then nudge the sliders. “Finished” means after washing. WeaveKit adds draw-in, shrinkage, fringe and loom waste for you.</p>
+<div class="chips" id="presets"></div>
+<div class="grid"><div>
+<div class="field"><label>Finished width <output id="oW"></output></label><input type="range" id="width" min="4" max="60" step="0.5" value="10"></div>
+<div class="field"><label>Finished length <output id="oL"></output></label><input type="range" id="length" min="8" max="120" step="1" value="60"></div>
+<div class="field"><label>How many pieces? <output id="oQ"></output></label><input type="range" id="qty" min="1" max="12" step="1" value="1"></div>
+<div class="field"><label>Ends per inch (EPI) <output id="oE"></output></label><input type="range" id="epi" min="4" max="24" step="1" value="10"></div>
+<div class="field"><label>Picks per inch (PPI) <output id="oP"></output></label><input type="range" id="ppi" min="4" max="24" step="1" value="10"></div>
+</div><div>
+<div class="field"><label>Draw-in + shrinkage <output id="oS"></output></label><input type="range" id="shrink" min="0" max="25" step="1" value="10"></div>
+<div class="field"><label>Fringe at each end <output id="oF"></output></label><input type="range" id="fringe" min="0" max="12" step="1" value="6"></div>
+<div class="field"><label>Loom waste <output id="oWa"></output></label><input type="range" id="waste" min="6" max="36" step="1" value="18"></div>
+<div class="field"><label>Yarn per skein (yards)</label><input type="number" id="skeinYd" value="200" min="20"></div>
+<div class="field"><label>Price per skein (₹)</label><input type="number" id="skeinPrice" value="350" min="0"></div>
+</div></div>
+<div class="result"><table>
+<tr><td>Width in the reed</td><td id="rReed"></td></tr><tr><td>Warp ends</td><td id="rEnds"></td></tr>
+<tr><td>Warp length per end</td><td id="rWarpLen"></td></tr><tr><td>Warp yarn</td><td id="rWarp"></td></tr>
+<tr><td>Total picks to weave</td><td id="rPicks"></td></tr><tr><td>Weft yarn</td><td id="rWeft"></td></tr>
+<tr><td>Skeins (warp + weft)</td><td id="rSkeins"></td></tr><tr><td>Yarn cost</td><td id="rCost"></td></tr>
+</table><p class="small" style="color:#e8cfae" id="rPlain"></p><button id="copyPlan">Copy this plan</button></div></section>
+
+<section class="panel" id="stripes"><div class="eyebrow" style="color:var(--terra)">2 · Stripe designer</div><h2>Design the warp stripes</h2><p class="help">Pick a colour, choose how many warp ends it gets, and add it. The preview repeats across your warp so you can see the rhythm before threading.</p>
+<div id="stripePreview" aria-label="Stripe preview"></div>
+<div class="swatches" id="swatches"></div>
+<div class="grid"><div class="field"><label>Ends in this stripe</label><input type="number" id="stripeEnds" value="12" min="1" max="120"></div>
+<div class="field"><label>&nbsp;</label><button class="primary" id="addStripe">Add stripe</button> <button id="presetStripe">Use sunset preset</button> <button id="clearStripes">Clear</button></div></div>
+<div id="stripeList"></div><p class="help" id="stripeSummary"></p></section>
+
+<section class="panel" id="sett"><div class="eyebrow" style="color:var(--terra)">3 · Sett checker</div><h2>How close should the threads sit?</h2><p class="help">Wrap your yarn snugly around a ruler for one inch and count the wraps (WPI). For balanced plain weave, start at about half that number as your EPI.</p>
+<div class="grid"><div class="field"><label>Wraps per inch (WPI) <output id="oWpi"></output></label><input type="range" id="wpi" min="6" max="40" step="1" value="20"></div>
+<div class="result"><table><tr><td>Suggested EPI</td><td id="rEpi"></td></tr><tr><td>Try this range</td><td id="rRange"></td></tr><tr><td>Cloth feel</td><td id="rFeel"></td></tr></table><button id="applySett">Use this EPI in my plan</button></div></div>
+<div class="chips" id="yarnPresets"></div></section>
+
+<section class="panel"><div class="eyebrow" style="color:var(--terra)">4 · Costing</div><h2>Price it fairly</h2><p class="help">Handwoven work deserves honest pricing: yarn, your hours, and a margin for loom upkeep and selling costs.</p>
+<div class="grid"><div><div class="field"><label>Hours of work</label><input type="number" id="hours" value="6" min="0" step="0.5"></div>
+<div class="field"><label>Your rate (₹ / hour)</label><input type="number" id="rate" value="250" min="0"></div>
+<div class="field"><label>Margin (%)</label><input type="number" id="margin" value="25" min="0"></div></div>
+<div class="result"><table><tr><td>Yarn</td><td id="cYarn"></td></tr><tr><td>Labour</td><td id="cLabour"></td></tr><tr><td>Cost to make</td><td id="cCost"></td></tr><tr><td>Suggested price</td><td id="cPrice"></td></tr><tr><td>Per piece</td><td id="cEach"></td></tr></table></div></div></section>
+
+<section class="panel" id="diary"><img class="photo" src="weavekit-flatlay.webp" alt="Yarn skeins, shuttle, reed and woven swatches" onerror="this.style.display='none'">
+<div class="eyebrow" style="color:var(--terra);margin-top:18px">5 · Weaving diary</div><h2>Rows woven, progress kept</h2><p class="help">Log picks after each sitting. Progress is measured against the total picks in your plan above.</p>
+<div class="progress"><i id="progBar" style="width:0%"></i></div><p class="help" id="progText"></p>
+<div class="grid"><div class="field"><label>Picks woven this sitting</label><input type="number" id="logPicks" value="80" min="1"></div>
+<div class="field"><label>&nbsp;</label><button class="primary" id="addLog">Log sitting</button></div></div>
+<div id="logList"></div>
+<h2 style="margin-top:26px">Warping checklist</h2><div id="checks"></div></section>
+
+<section class="panel" id="guides"><div class="eyebrow" style="color:var(--terra)">Plain-words guides</div><h2>Good to know</h2><div class="guides" id="guideGrid"></div>
+<p style="margin-top:20px"><button id="erase">Erase my saved data</button></p></section>
+</main><footer>WeaveKit · Estimates for planning — always weave a sample and wash it before a big project. Data stays in your browser.</footer>
+<div id="coach"><h3 id="coachTitle"></h3><p id="coachText"></p><button class="primary" id="coachNext">Next</button> <button id="coachSkip">Skip tour</button></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('en-IN'), rs=n=>'₹'+fmt(n);
+let state={checks:{},diary:[],stripes:null,seen:false};
+try{Object.assign(state,JSON.parse(localStorage.getItem('weavekit_v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('weavekit_v1',JSON.stringify(state))}catch(e){}};
+const PRESETS=[['Scarf',10,60,1,10,10],['Table runner',14,72,1,10,10],['Placemats ×4',14,18,4,8,8],['Tea towels ×3',16,26,3,12,12],['Cushion cover',18,18,1,8,8],['Throw blanket',40,60,1,6,6]];
+const YARNS=[['Chunky wool',8,4],['Worsted wool',12,6],['DK cotton',16,8],['Fingering',20,10],['8/2 cotton',24,12],['Fine linen',30,15]];
+const COLOURS=['#b5502a','#d9903a','#f3e6cf','#5a3a26','#8a5a2b','#7a2e22'];
+const CHECKS=['Measure and wind the warp','Tie on and spread in the raddle','Thread the heddles','Sley the reed','Tie onto the cloth beam','Weave a header and check for errors'];
+const GUIDES=[['Warp vs weft','Warp threads run lengthwise and stay under tension. Weft travels across, pick by pick. Warp needs stronger, smoother yarn.'],['Why cloth shrinks','Threads bend around each other (take-up) and relax in washing. Plan 8–12% extra, more for wool that fulls.'],['Loom waste is real','The warp you cannot weave — ties, heddles, reed — is usually 15–24 inches. It is in every WeaveKit plan.'],['Sample first','A small washed sample tells you true EPI, shrinkage and hand feel. Ten minutes of sampling saves a whole warp.'],['Selvedges','Keep the edge threads firm and do not pull the weft tight. A gentle arc of weft before beating prevents draw-in.'],['Washing finishes cloth','Warm water, gentle handling, then press while damp. Wool blooms, cotton softens, and stripes settle into place.']];
+let colour=COLOURS[0], calc={};
+if(!state.stripes)state.stripes=[{c:'#b5502a',n:20},{c:'#f3e6cf',n:10},{c:'#d9903a',n:16},{c:'#5a3a26',n:6},{c:'#f3e6cf',n:10}];
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function compute(){
+ const W=+$('width').value,L=+$('length').value,Q=+$('qty').value,E=+$('epi').value,P=+$('ppi').value,S=+$('shrink').value,F=+$('fringe').value,Wa=+$('waste').value;
+ const reed=W*(1+S/100), ends=Math.ceil(reed*E), woven=L*(1+S/100), warpLenIn=Q*(woven+2*F)+Wa;
+ const warpYd=ends*warpLenIn/36, picks=Math.round(woven*P)*Q, weftYd=picks*reed*1.05/36;
+ const skeinYd=Math.max(20,+$('skeinYd').value||200), warpSk=Math.ceil(warpYd/skeinYd), weftSk=Math.ceil(weftYd/skeinYd);
+ const cost=(warpSk+weftSk)*(+$('skeinPrice').value||0);
+ calc={W,L,Q,E,P,reed,ends,woven,warpLenIn,warpYd,picks,weftYd,warpSk,weftSk,cost};
+ $('oW').textContent=W+' in';$('oL').textContent=L+' in';$('oQ').textContent=Q;$('oE').textContent=E;$('oP').textContent=P;$('oS').textContent=S+'%';$('oF').textContent=F+' in';$('oWa').textContent=Wa+' in';
+ $('sEnds').textContent=ends;$('sWarp').textContent=fmt(warpYd)+' yd';$('sWeft').textContent=fmt(weftYd)+' yd';$('sSkeins').textContent=warpSk+weftSk;
+ $('rReed').textContent=reed.toFixed(1)+' in';$('rEnds').textContent=ends;$('rWarpLen').textContent=(warpLenIn/36).toFixed(2)+' yd ('+fmt(warpLenIn)+' in)';
+ $('rWarp').textContent=fmt(warpYd)+' yd';$('rPicks').textContent=fmt(picks);$('rWeft').textContent=fmt(weftYd)+' yd';
+ $('rSkeins').textContent=(warpSk+weftSk)+' ('+warpSk+' + '+weftSk+')';$('rCost').textContent=rs(cost);
+ $('rPlain').textContent='In plain words: thread '+ends+' ends across '+reed.toFixed(1)+' inches, wind a '+(warpLenIn/36).toFixed(2)+'-yard warp, and buy '+(warpSk+weftSk)+' skeins so warp and weft never run short.';
+ const labour=(+$('hours').value||0)*(+$('rate').value||0), total=cost+labour, price=total*(1+(+$('margin').value||0)/100);
+ $('cYarn').textContent=rs(cost);$('cLabour').textContent=rs(labour);$('cCost').textContent=rs(total);$('cPrice').textContent=rs(price);$('cEach').textContent=rs(price/Q);
+ renderStripes();renderDiary();
+}
+function renderStripes(){
+ const total=state.stripes.reduce((a,s)=>a+s.n,0)||1, reps=Math.max(1,Math.floor((calc.ends||110)/total));
+ let html='';for(let r=0;r<reps;r++)state.stripes.forEach(s=>html+='<div class="stripeSeg" style="background-color:'+s.c+';flex:'+s.n+'"></div>');
+ $('stripePreview').innerHTML=html||'<div style="padding:20px">Add a stripe to see the preview.</div>';
+ $('stripeList').innerHTML=state.stripes.map((s,i)=>'<div class="row"><span><i style="display:inline-block;width:18px;height:18px;border-radius:50%;background:'+s.c+';vertical-align:-3px"></i> Stripe '+(i+1)+'</span><span>'+s.n+' ends</span><button data-del="'+i+'">Remove</button></div>').join('');
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.stripes.splice(+b.dataset.del,1);save();compute()});
+ const used=reps*total,left=(calc.ends||110)-used;
+ $('stripeSummary').textContent='One repeat is '+total+' ends. It fits '+reps+' full repeat'+(reps>1?'s':'')+' across your '+(calc.ends||110)+'-end warp, leaving '+left+' ends — add those to a border stripe or spread them through the design.';
+}
+function renderDiary(){
+ const done=state.diary.reduce((a,d)=>a+d.picks,0), total=calc.picks||1, pct=Math.min(100,Math.round(done/total*100));
+ $('progBar').style.width=pct+'%';$('progText').textContent=fmt(done)+' of '+fmt(total)+' picks woven ('+pct+'%). '+(done>=total?'Cloth complete — time to cut off and wash.':fmt(total-done)+' picks to go.');
+ $('logList').innerHTML=state.diary.slice().reverse().map(d=>'<div class="row"><span>'+d.date+'</span><b>'+fmt(d.picks)+' picks</b></div>').join('')||'<p class="small">No sittings logged yet.</p>';
+}
+PRESETS.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>{$('width').value=p[1];$('length').value=p[2];$('qty').value=p[3];$('epi').value=p[4];$('ppi').value=p[5];compute();toast(p[0]+' loaded')};$('presets').appendChild(b)});
+YARNS.forEach(y=>{const b=document.createElement('button');b.textContent=y[0]+' · '+y[1]+' WPI';b.onclick=()=>{$('wpi').value=y[1];sett()};$('yarnPresets').appendChild(b)});
+COLOURS.forEach((c,i)=>{const b=document.createElement('button');b.className='sw'+(i===0?' on':'');b.style.background=c;b.setAttribute('aria-label','Colour '+c);b.onclick=()=>{colour=c;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on')};$('swatches').appendChild(b)});
+$('checks').innerHTML=CHECKS.map((c,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(state.checks[i]?'checked':'')+'><span>'+c+'</span></label>').join('');
+document.querySelectorAll('[data-check]').forEach(x=>x.onchange=()=>{state.checks[x.dataset.check]=x.checked;save()});
+$('guideGrid').innerHTML=GUIDES.map(g=>'<article class="guide"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></article>').join('');
+function sett(){const w=+$('wpi').value,e=Math.round(w/2);$('oWpi').textContent=w;$('rEpi').textContent=e+' EPI';$('rRange').textContent=Math.max(4,e-2)+'–'+(e+2)+' EPI';$('rFeel').textContent=e<=6?'Open, drapey cloth':e<=10?'Balanced everyday cloth':'Firm, fine cloth'}
+$('wpi').addEventListener('input',sett);
+$('applySett').onclick=()=>{const e=Math.round(+$('wpi').value/2);$('epi').value=e;$('ppi').value=e;compute();toast('Sett applied: '+e+' EPI / PPI')};
+['width','length','qty','epi','ppi','shrink','fringe','waste','skeinYd','skeinPrice','hours','rate','margin'].forEach(id=>$(id).addEventListener('input',compute));
+$('addStripe').onclick=()=>{state.stripes.push({c:colour,n:Math.max(1,+$('stripeEnds').value||1)});save();compute()};
+$('clearStripes').onclick=()=>{state.stripes=[];save();compute()};
+$('presetStripe').onclick=()=>{state.stripes=[{c:'#7a2e22',n:14},{c:'#d9903a',n:8},{c:'#f3e6cf',n:18},{c:'#b5502a',n:8},{c:'#5a3a26',n:4}];save();compute()};
+$('addLog').onclick=()=>{const p=Math.max(1,+$('logPicks').value||0);state.diary.push({picks:p,date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})});save();renderDiary();toast('Sitting logged')};
+$('copyPlan').onclick=async()=>{const t='WeaveKit plan: '+calc.Q+' piece(s), '+calc.W+'×'+calc.L+' in finished, '+calc.ends+' warp ends at '+calc.E+' EPI, warp '+fmt(calc.warpYd)+' yd, weft '+fmt(calc.weftYd)+' yd, '+(calc.warpSk+calc.weftSk)+' skeins, yarn '+rs(calc.cost)+'.';try{await navigator.clipboard.writeText(t);toast('Plan copied')}catch(e){toast(t)}};
+let eraseArm=false;$('erase').onclick=()=>{if(!eraseArm){eraseArm=true;$('erase').textContent='Tap again to erase everything';return}localStorage.removeItem('weavekit_v1');state={checks:{},diary:[],stripes:[],seen:true};save();location.reload()};
+const coach=[['1 · Plan','Pick a preset like Scarf. WeaveKit adds shrinkage, fringe and loom waste automatically.'],['2 · Stripes','Design warp stripes and see how many repeats fit across your warp.'],['3 · Weave','Log picks after each sitting and watch progress toward the finished cloth.']];let ci=0;
+function showCoach(){if(ci>=coach.length){$('coach').classList.remove('show');state.seen=true;save();return}$('coachTitle').textContent=coach[ci][0];$('coachText').textContent=coach[ci][1];$('coach').classList.add('show')}
+$('coachNext').onclick=()=>{ci++;showCoach()};$('coachSkip').onclick=()=>{ci=99;showCoach()};
+const intro=$('intro');const dismiss=()=>{intro.classList.add('hide');if(!state.seen)setTimeout(showCoach,500)};
+intro.onclick=dismiss;setTimeout(dismiss,state.seen?900:3800);
+sett();compute();
+</script></body></html>
